@@ -15,7 +15,7 @@ const Categoryform = () => {
 
 
     const fetchCateg = async () => {
-        const { data, error } = await supabase
+        const { data, error } = await client
             .from('categoria')
             .select("*")
 
@@ -100,29 +100,32 @@ const Categoryform = () => {
 
             </div>
 
-            <div className='Form'>
-                <table className="TablaCat">
+            <table className='Form-List'>
+                <thead className="TablaCat">
                     <tr>
-                        <td className='Encabezado'>Id</td>
-                        <td className='Encabezado'>Categoria</td>
-                        <td className='Encabezado'>Fecha</td>
+                        <th className='Encabezado'>Id</th>
+                        <th className='Encabezado'>Categoria</th>
+                        <th className='Encabezado'>Fecha</th>
+                        <th className='Encabezado'>Acciones</th>
                     </tr>
-                </table>
+                </thead>
 
-                <ul className='Categ-list'>
+                <tbody className='Categ-list'>
                     {categList.map(Categ => (
-                        <li key={Categ.idcategoria}>
-                            <th> {Categ.idcategoria} </th>
-                            <th> {Categ.nombrecategoria} </th>
-                            <th> {Categ.fecha} </th>
-                            <button onClick={() => toggleDone(Categ.idcategoria)}> Editar </button>
-                            <button onClick={() => deletecategoria(Categ.idcategoria)}> Eliminar </button>
-                        </li>
+                        <tr key={Categ.idcategoria}>
+                            <td> {Categ.idcategoria} </td>
+                            <td> {Categ.nombrecategoria} </td>
+                            <td> {Categ.fecha} </td>
+                            <td>
+                                <button onClick={() => toggleDone(Categ.idcategoria)}> Editar </button>
+                                <button onClick={() => deletecategoria(Categ.idcategoria)}> Eliminar </button>
+                            </td>
+                        </tr>
                     ))
                     }
 
-                </ul>
-            </div>
+                </tbody>
+            </table>
         </>
     )
 };
