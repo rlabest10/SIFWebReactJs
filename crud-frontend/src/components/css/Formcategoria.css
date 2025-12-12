@@ -1,0 +1,23 @@
+.CajaText{
+    font-size: 1rem;
+    display: inline-block ;
+    width: calc(20%);
+    padding: 5px;
+    border-style: solid;
+    border-color: black;
+    border-radius: 5px;
+}
+
+.Btn{
+    font-size: 1rem;
+    box-sizing: content-box;    
+    border-radius: 10px;
+    width: 8rem ;
+    height: 2rem;
+}
+
+.Encabezado{
+    font-size: 1.5rem;
+    display: inline-block;
+    margin: 2rem; 
+}

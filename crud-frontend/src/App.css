@@ -1,0 +1,19 @@
+body{
+    writing-mode: horizontal-tb;
+    margin: 1rem 1rem;
+    padding: 10px;
+}
+
+.Form{
+    margin: 1rem;
+    inline-size: 150px;
+    block-size: 130px;    
+    width: auto;
+    display: flex;
+    justify-content: space-evenly ;
+    align-items: center;
+    background: cadetblue ;    
+}
+
+
+
